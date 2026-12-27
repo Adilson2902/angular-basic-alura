@@ -1,22 +1,18 @@
 <section class="container">
-  <h2 class="titulo">Transferências</h2>
-<table class="tabela">
-  <thead class="tabela__cabecalho">
-    <th class="tabela__cabecalho__conteudo">Data</th>
-    <th class="tabela__cabecalho__conteudo">Valor</th>
-    <th class="tabela__cabecalho__conteudo">Destino</th>
-  </thead>
-  <tbody *ngIf="transferencias?.length > 0 ; else listaVazia">
-    <tr class="tabela__linha" *ngFor="let transferencia of transferencias">
-      <td class="tabela__conteudo">{{transferencia?.data  | date: 'short'}}</td>
-      <td class="tabela__conteudo">{{transferencia?.valor | currency}}</td>
-      <td class="tabela__conteudo">{{transferencia?.destino}}</td>
-    </tr>
-  </tbody>
-</table>
-
-<ng-template #listaVazia>
-  <p>Nenhuma operação cadastrada</p>
-</ng-template>
-
+  <h1>Extrato de transferências</h1>
+  <p *ngIf="carregando" role="status">Carregando extrato…</p>
+  <div *ngIf="erro" role="alert">{{ erro }} <button (click)="carregar()">Tentar novamente</button></div>
+  <p *ngIf="!carregando && !erro && !transferencias.length">Ainda não há transferências. <a routerLink="/nova-transferencia">Registrar a primeira</a></p>
+  <div class="rolagem" *ngIf="transferencias.length" role="region" aria-label="Movimentações" tabindex="0">
+    <table aria-label="Transferências registradas">
+      <thead><tr><th scope="col">Data</th><th scope="col">Destino</th><th scope="col">Valor</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let transferencia of transferencias">
+          <td>{{ transferencia.data | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ transferencia.destino }}</td>
+          <td>{{ transferencia.valor | currency:'BRL' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>

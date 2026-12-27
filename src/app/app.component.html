@@ -1,7 +1,8 @@
 <header>
-  <a routerLink="extrato">Home</a>
-  <a routerLink="nova-transferencia" routerLinkActive="ativo">Nova Transferência</a>
+  <strong>Bytebank</strong>
+  <nav aria-label="Transferências">
+    <a routerLink="extrato" routerLinkActive="ativo">Extrato</a>
+    <a routerLink="nova-transferencia" routerLinkActive="ativo">Nova transferência</a>
+  </nav>
 </header>
-<main>
-<router-outlet></router-outlet>
-</main>
+<main><router-outlet></router-outlet></main>

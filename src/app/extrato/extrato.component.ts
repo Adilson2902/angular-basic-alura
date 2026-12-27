@@ -9,17 +9,26 @@ import { TransferenciaService } from '../services/transferencia.service';
 })
 export class ExtratoComponent implements OnInit {
 
-  @Input() transferencias: any[];
+  @Input() transferencias: Transferencia[] = [];
+  carregando = true;
+  erro = '';
 
-  constructor(private service: TransferenciaService) { }
+  constructor(private service: TransferenciaService) {}
 
-  ngOnInit(): void {
+  ngOnInit(): void { this.carregar(); }
 
-  this.service.todas().subscribe((transferencias: Transferencia[] ) =>{
-    console.table(transferencias);
-
-    this.transferencias = transferencias;
-  })
+  carregar(): void {
+    this.carregando = true;
+    this.erro = '';
+    this.service.todas().subscribe({
+      next: dados => {
+        this.transferencias = dados;
+        this.carregando = false;
+      },
+      error: () => {
+        this.erro = 'Não foi possível carregar o extrato.';
+        this.carregando = false;
+      }
+    });
   }
-
 }

@@ -1,26 +1,21 @@
 <div class="container">
-
-  <form class="formulario" (ngSubmit) ="tranferir()">
-      <h2 class="formulario__titulo">Nova Transferência</h2>
-
-
-      <div class="form-field">
-        <label class="form-field__label" for="valor"> Valor </label>
-        <input class="form-field__input" id="valor" type="number" [(ngModel)]="valor" name="valor">
-      </div>
-
-      <div class="form-field">
-        <label class="form-field__label" for="destino"> Destino </label>
-        <input class="form-field__input" id="destino" type="text" [(ngModel)]="destino" name="destino">
-      </div>
-
-      <div class="botao-wrapper">
-
-        <button class="botao">Transferir</button>
-
-      </div>
-
-
+  <form class="formulario" ngNativeValidate (ngSubmit)="tranferir()">
+    <h1 class="formulario__titulo">Nova transferência</h1>
+    <p>Simulação local para estudo.</p>
+    <div class="form-field">
+      <label class="form-field__label" for="valor">Valor em reais</label>
+      <input class="form-field__input" id="valor" type="number" [(ngModel)]="valor"
+        inputmode="decimal" placeholder="0,00" name="valor" required min="0.01" step="0.01" [disabled]="enviando">
+    </div>
+    <div class="form-field">
+      <label class="form-field__label" for="destino">Conta de destino</label>
+      <input class="form-field__input" id="destino" type="text" [(ngModel)]="destino" required maxlength="48"
+        placeholder="Exemplo: 00123-4" name="destino" [disabled]="enviando">
+    </div>
+    <p class="previa" *ngIf="valor > 0 && destino.trim()">{{ valor | currency:'BRL' }} para {{ destino }}</p>
+    <div class="botao-wrapper">
+      <button type="submit" class="botao" [disabled]="enviando">{{ enviando ? 'Registrando…' : 'Registrar transferência' }}</button>
+    </div>
+    <p role="alert">{{ erro }}</p>
   </form>
-
 </div>

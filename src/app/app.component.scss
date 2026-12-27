@@ -1,23 +1,7 @@
-header {
-  background-color: var(--primary);
-  padding: 10px;
-  color:white;
-  display:flex;
-  justify-content:space-between;
-
-  a{
-    color: inherit;
-    text-decoration: none;
-  }
-  .ativo{
-    display:none
-  }
-
-}
-
-
-main{
-  background-color:#fcfcfc;
-  padding: var(--padding);
-}
-
+header, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+header { background: #114634; padding: 1rem 5vw; color: white; justify-content: space-between; }
+strong { font-size: 1.5rem; letter-spacing: -.04em; }
+a { padding: 12px 4px; text-decoration: none; }
+a.ativo { box-shadow: inset 0 -3px #c3ed9c; }
+a:focus-visible { outline: 3px solid #c3ed9c; }
+main { padding: 28px 12px; color: #183b31; }
